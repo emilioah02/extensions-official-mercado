@@ -1,0 +1,51 @@
+schema_version: "1.0"
+name: mercado
+version: 1.0.0
+publisher: agromeda
+display_name:
+  es: Mercado
+  en: Market
+description:
+  es: Precios SNIIM en tiempo real, comparación regional y alertas por cultivo.
+  en: Real-time SNIIM prices, regional comparison and per-crop alerts.
+license: Proprietary
+repository_url: https://github.com/Agromeda/extensions-official-mercado
+categories: [commercialization, reporting]
+min_app_version: "2.0.0"
+target_size_kb_max: 2048
+permissions:
+  - read:active_parcel
+  - read:milpa_history
+  - write:notifications
+  - ai_chat:context
+  - storage:local
+pricing:
+  model: free
+contributes:
+  sidebar_entries:
+    - id: mercado_main
+      label: { es: Mercado, en: Market }
+      icon: storefront_outlined
+      route: /mercado
+      order: 280
+  screens:
+    - id: mercado_dashboard
+      route: /mercado
+      runtime: declarative
+      entry: ui/dashboard.yaml
+    - id: mercado_product
+      route: /mercado/producto/:productId
+      runtime: declarative
+      entry: ui/product.yaml
+    - id: mercado_alerts
+      route: /mercado/alertas
+      runtime: declarative
+      entry: ui/alerts.yaml
+  milpa_topics:
+    - knowledge/mercados-mayoristas-mx.milpa-pack.yaml
+    - knowledge/momento-venta.milpa-pack.yaml
+  dashboard_widgets:
+    - id: mercado_price_kpi
+      slot: home_overview
+      runtime: declarative
+      entry: ui/widget_price.yaml
